@@ -1,0 +1,57 @@
+# Project: CineNext AI — Team 39
+# File: .gitignore
+# Owner: @scaffold
+# Responsible Student: Both students (Hoàng Ngọc So & Quách Tú Mỹ)
+# Purpose: Exclude raw datasets, secrets, caches, virtualenvs, logs, and temporary files
+
+# Raw & processed datasets and archives
+data/raw/
+data/processed/
+*.dat
+*.zip
+
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE caches and local editor settings
+.vscode/
+.idea/
+
+# Secrets, environment variables, and credentials
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credentials*
+
+# OS-generated and Office temporary files
+.DS_Store
+Thumbs.db
+~$*
+
+# Logs, run directories, and temporary files
+*.log
+runs/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+tmp/
+temp/
+
+# Redundant per-seed neural checkpoints (canonical *_best.pt and popularity.json kept for demo)
+checkpoints/*_final_seed*.pt
+
+# Private individual student study guides (kept local only)
+docs/student_guides/

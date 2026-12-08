@@ -1,0 +1,19 @@
+# Project: CineNext AI — Team 39
+# File: requirements.txt
+# Responsible Student: Both students (Hoàng Ngọc So & Quách Tú Mỹ)
+# Purpose: Minimal verified Python dependency specification for CineNext AI
+
+# Compatibility notes:
+# - Compatible with Python 3.11 and 3.12 (verified locally on Python 3.12.10 via `py -3.12`).
+# - On Windows with NVIDIA RTX 4060 (CUDA 12.1), install CUDA PyTorch first so pip does not
+#   pull a CPU-only wheel from PyPI:
+#     py -3.12 -m pip install torch --index-url https://download.pytorch.org/whl/cu121
+#     py -3.12 -m pip install -r requirements.txt
+
+torch>=2.5.0
+numpy>=1.26.0
+pandas>=2.1.0
+PyYAML>=6.0
+pytest>=8.0.0
+streamlit>=1.35.0
+matplotlib>=3.8.0
