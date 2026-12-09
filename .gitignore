@@ -53,5 +53,5 @@ temp/
 # Redundant per-seed neural checkpoints (canonical *_best.pt and popularity.json kept for demo)
 checkpoints/*_final_seed*.pt
 
-# Private individual student study guides (kept local only)
-docs/student_guides/
+# Documentation folder (kept local only — excludes plans, reports, slides, and study guides)
+docs/
