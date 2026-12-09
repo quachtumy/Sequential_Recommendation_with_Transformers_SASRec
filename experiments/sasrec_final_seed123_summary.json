@@ -1,0 +1,43 @@
+{
+  "run_id": "sasrec_final_seed123",
+  "model_name": "sasrec",
+  "config": {
+    "model_name": "sasrec",
+    "max_seq_len": 200,
+    "embedding_dim": 128,
+    "hidden_dim": 128,
+    "num_heads": 2,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "optimizer": "adam",
+    "max_epochs": 100,
+    "patience": 10,
+    "num_negatives": 1,
+    "seed": 123,
+    "use_amp": true,
+    "eval_batch_size": 256
+  },
+  "seed": 123,
+  "device": "cuda",
+  "use_amp": true,
+  "best_epoch": 77,
+  "epochs_ran": 87,
+  "best_val_hr10": 0.2731788079470199,
+  "best_val_ndcg10": 0.14655299987399384,
+  "train_duration_sec": 246.74695910001174,
+  "peak_gpu_mem_mb": 329.142578125,
+  "checkpoint_path": "checkpoints/sasrec_final_seed123.pt",
+  "history_path": "experiments/sasrec_final_seed123_history.csv",
+  "val_metrics": {
+    "split": "val",
+    "hr10": 0.2731788079470199,
+    "ndcg10": 0.14655299987399384,
+    "eligible_users": 6040,
+    "excluded_unseen_users": 0,
+    "total_users": 6040,
+    "coverage_pct": 100.0,
+    "inference_ms_per_user": 0.11754927153325954
+  }
+}

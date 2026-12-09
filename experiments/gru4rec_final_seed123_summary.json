@@ -1,0 +1,42 @@
+{
+  "run_id": "gru4rec_final_seed123",
+  "model_name": "gru4rec",
+  "config": {
+    "model_name": "gru4rec",
+    "max_seq_len": 200,
+    "embedding_dim": 128,
+    "hidden_dim": 128,
+    "num_layers": 1,
+    "dropout": 0.2,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "optimizer": "adam",
+    "max_epochs": 100,
+    "patience": 10,
+    "num_negatives": 1,
+    "seed": 123,
+    "use_amp": true,
+    "eval_batch_size": 256
+  },
+  "seed": 123,
+  "device": "cuda",
+  "use_amp": true,
+  "best_epoch": 100,
+  "epochs_ran": 100,
+  "best_val_hr10": 0.22963576158940396,
+  "best_val_ndcg10": 0.11779293425332098,
+  "train_duration_sec": 429.7974208999658,
+  "peak_gpu_mem_mb": 131.56494140625,
+  "checkpoint_path": "checkpoints/gru4rec_final_seed123.pt",
+  "history_path": "experiments/gru4rec_final_seed123_history.csv",
+  "val_metrics": {
+    "split": "val",
+    "hr10": 0.22963576158940396,
+    "ndcg10": 0.11779293425332098,
+    "eligible_users": 6040,
+    "excluded_unseen_users": 0,
+    "total_users": 6040,
+    "coverage_pct": 100.0,
+    "inference_ms_per_user": 0.09276336093667574
+  }
+}
