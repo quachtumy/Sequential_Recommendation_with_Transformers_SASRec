@@ -1,0 +1,21 @@
+# Project: CineNext AI — Team 39
+# File: configs/sasrec.yaml
+# Responsible Student: Hoàng Ngọc So
+# Purpose: Tuned SASRec model and training hyperparameters (Phase 5 validation sweep)
+
+model_name: sasrec
+max_seq_len: 200
+embedding_dim: 128
+hidden_dim: 128
+num_heads: 2
+num_layers: 2
+dropout: 0.2
+batch_size: 128
+learning_rate: 0.001
+optimizer: adam
+max_epochs: 100
+patience: 10
+num_negatives: 1
+seed: 42
+use_amp: true
+eval_batch_size: 256
