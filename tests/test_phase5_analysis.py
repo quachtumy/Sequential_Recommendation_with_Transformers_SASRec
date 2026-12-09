@@ -8,6 +8,7 @@ from collections.abc import Iterator
 import csv
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -209,3 +210,54 @@ def test_train_cli_hyperparameter_overrides(temp_dir: Path) -> None:
     assert summary["config"]["embedding_dim"] == 16
     assert summary["config"]["dropout"] == pytest.approx(0.3)
     assert "test_metrics" not in summary
+
+
+def test_sweep_keeps_original_center_with_tuned_configs(
+    temp_dir: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    run_sweep = runpy.run_path(str(REPO_ROOT / "scripts" / "run_experiments.py"))["run_sweep_stage"]
+    (temp_dir / "sasrec_seed42_summary.json").write_text(
+        json.dumps({"config": {"max_seq_len": 200, "embedding_dim": 128}}), encoding="utf-8"
+    )
+    launched = []
+
+    def simulate_training(command, *, check, cwd):
+        launched.append(command)
+        flags = dict(zip(command[2::2], command[3::2]))
+        assert "--eval-test" not in command
+        config = {
+            "max_seq_len": int(flags["--max-seq-len"]),
+            "embedding_dim": int(flags["--embedding-dim"]),
+            "hidden_dim": int(flags["--hidden-dim"]),
+            "dropout": float(flags["--dropout"]),
+        }
+        run_id = flags["--run-id"]
+        score = (config["max_seq_len"] + config["embedding_dim"]) / 1000
+        score -= abs(config["dropout"] - 0.2) / 10
+        summary = {
+            "config": config,
+            "model_name": flags["--model"],
+            "run_id": run_id,
+            "best_epoch": 1,
+            "epochs_ran": 1,
+            "best_val_hr10": score,
+            "best_val_ndcg10": score,
+            "train_duration_sec": 1,
+            "peak_gpu_mem_mb": 0,
+        }
+        (temp_dir / f"{run_id}_summary.json").write_text(json.dumps(summary), encoding="utf-8")
+
+    monkeypatch.setattr(subprocess, "run", simulate_training)
+    result = run_sweep(REPO_ROOT / "configs", temp_dir, temp_dir, temp_dir)
+    expected = [
+        (100, 64, 64, 0.2), (50, 64, 64, 0.2), (200, 64, 64, 0.2),
+        (100, 32, 32, 0.2), (100, 128, 128, 0.2),
+        (100, 64, 64, 0.1), (100, 64, 64, 0.3), (200, 128, 128, 0.2),
+    ]
+    for model in ("sasrec", "gru4rec"):
+        rows = [row for row in result["runs"] if row["model"] == model]
+        settings = [(r["max_seq_len"], r["embedding_dim"], r["hidden_dim"], r["dropout"]) for r in rows]
+        assert settings == expected
+    assert len(launched) == 16
+    assert run_sweep(REPO_ROOT / "configs", temp_dir, temp_dir, temp_dir) == result
+    assert len(launched) == 16

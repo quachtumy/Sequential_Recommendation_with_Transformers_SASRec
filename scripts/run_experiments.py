@@ -113,11 +113,14 @@ def _run_train_cli(
     experiments_dir: Path,
     overrides: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Run scripts/train.py sequentially for one configuration unless summary already exists."""
+    """Run scripts/train.py unless a saved summary matches the requested overrides."""
     summary_path = experiments_dir / f"{run_id}_summary.json"
     if summary_path.is_file():
-        print(f"[Resume] Reusing existing {summary_path.name}", flush=True)
-        return _load_summary(summary_path)
+        summary = _load_summary(summary_path)
+        saved_config = summary["config"]
+        if all(saved_config.get(key) == value for key, value in (overrides or {}).items()):
+            print(f"[Resume] Reusing existing {summary_path.name}", flush=True)
+            return summary
 
     cmd = [
         sys.executable,
@@ -185,6 +188,8 @@ def _sweep_one_model(
     experiments_dir: Path,
 ) -> tuple[list[dict[str, Any]], dict[str, list[dict[str, Any]]], dict[str, Any]]:
     """Run controlled OFAT validation sweeps for one model (strictly val-only)."""
+    # Keep the sweep centered on the original baseline even when the YAML is tuned.
+    center = {"max_seq_len": 100, "embedding_dim": 64, "hidden_dim": 64, "dropout": 0.2}
     center_summary = _run_train_cli(
         model_name=model_name,
         config_path=config_path,
@@ -193,6 +198,7 @@ def _sweep_one_model(
         data_dir=data_dir,
         checkpoint_dir=checkpoint_dir,
         experiments_dir=experiments_dir,
+        overrides=center,
     )
     center_row = _summary_to_sweep_row(center_summary, sweep_axis="center")
 
@@ -216,7 +222,7 @@ def _sweep_one_model(
             data_dir=data_dir,
             checkpoint_dir=checkpoint_dir,
             experiments_dir=experiments_dir,
-            overrides=overrides,
+            overrides={**center, **overrides},
         )
 
     for axis, run_id, _ in ofat_specs:
