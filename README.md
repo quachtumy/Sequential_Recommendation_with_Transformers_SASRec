@@ -37,6 +37,7 @@ The app requires `data/processed/movies.csv`, `item_mapping.json`, and `splits.j
 
 1. [Problem Formulation & Research Question](#1-problem-formulation--research-question)
 2. [End-to-End Pipeline Workflow](#2-end-to-end-pipeline-workflow)
+   - [Runtime Execution Pipeline (Step-by-Step When Running)](#runtime-execution-pipeline-step-by-step-when-running)
    - [Visual System Pipeline](#visual-system-pipeline)
    - [Stage 1 — Data Acquisition & Zero-Leakage Preprocessing](#stage-1--data-acquisition--zero-leakage-preprocessing)
    - [Stage 2 — Sequence Batching, Left-Padding & Training-Only Negative Sampling](#stage-2--sequence-batching-left-padding--training-only-negative-sampling)
@@ -77,6 +78,76 @@ the **sequential next-item recommendation** task predicts the next movie $i_k$ t
 ---
 
 ## 2. End-to-End Pipeline Workflow
+
+### Runtime Execution Pipeline (Step-by-Step When Running)
+
+When you run the project from scratch (or launch the web app directly with existing checkpoints), code executes through five entry points in strict dependency order:
+
+| Run Step | Command | Entry Point & Core Modules Called | Inputs | Outputs Produced |
+|---|---|---|---|---|
+| **1. Download** | `py -3.12 scripts/download_data.py` | [`scripts/download_data.py`](scripts/download_data.py) | Official GroupLens `ml-1m.zip` URL | `data/raw/ml-1m/{ratings.dat,movies.dat}` |
+| **2. Preprocess** | `py -3.12 scripts/prepare_data.py` | [`scripts/prepare_data.py`](scripts/prepare_data.py) → [`load_movielens.py`](src/data/load_movielens.py) → [`build_sequences.py`](src/data/build_sequences.py) → [`split_leave_one_out.py`](src/data/split_leave_one_out.py) → [`compute_dataset_stats.py`](src/data/compute_dataset_stats.py) | `data/raw/ml-1m/` | `data/processed/{splits.json,item_mapping.json,user_mapping.json,movies.csv,dataset_stats.json}` |
+| **3. Train (Single Run)** | `py -3.12 scripts/train.py --model sasrec --config configs/sasrec.yaml` | [`scripts/train.py`](scripts/train.py) → [`set_seed.py`](src/training/set_seed.py) → [`sequence_dataset.py`](src/training/sequence_dataset.py) ([`pad_sequence.py`](src/data/pad_sequence.py), [`sample_negatives.py`](src/data/sample_negatives.py)) → [`sasrec.py`](src/models/sasrec.py) / [`gru4rec.py`](src/models/gru4rec.py) / [`popularity.py`](src/models/popularity.py) → [`train_epoch.py`](src/training/train_epoch.py) ([`compute_bce_loss.py`](src/training/compute_bce_loss.py)) → [`evaluate_model.py`](src/evaluation/evaluate_model.py) → [`save_checkpoint.py`](src/training/save_checkpoint.py) / [`load_checkpoint.py`](src/training/load_checkpoint.py) | `data/processed/`, `configs/*.yaml` | `checkpoints/<run_id>.pt` (or `popularity.json`), `experiments/<run_id>_{history.csv,summary.json}` |
+| **4. Full Benchmark** | `py -3.12 scripts/run_experiments.py --stage all` | [`scripts/run_experiments.py`](scripts/run_experiments.py) → `sweep` & `final` (via `scripts/train.py` + [`evaluate_model.py`](src/evaluation/evaluate_model.py)) → `analyze` ([`analyze_errors.py`](src/evaluation/analyze_errors.py)) → `plots` ([`plot_results.py`](src/evaluation/plot_results.py)) | `data/processed/`, `configs/*.yaml` | `checkpoints/{sasrec_best.pt,gru4rec_best.pt,popularity.json}`, `experiments/*.{csv,json}`, `experiments/figures/*.png` |
+| **5. Evaluate / Serve App** | `py -3.12 scripts/evaluate.py --model all --split test --device cpu`<br/>`py -3.12 -m streamlit run app/main.py` | [`scripts/evaluate.py`](scripts/evaluate.py) → [`evaluate_model.py`](src/evaluation/evaluate_model.py) → [`compute_ranking_metrics.py`](src/evaluation/compute_ranking_metrics.py)<br/>[`app/main.py`](app/main.py) ↔ [`app/frontend/`](app/frontend/) → [`recommend_movies.py`](src/inference/recommend_movies.py) | `data/processed/`, `checkpoints/{sasrec_best.pt,gru4rec_best.pt,popularity.json}` | Evaluation JSON/table; live Top-10 CPU movie recommendations in browser |
+
+#### Exact Runtime Call Flow
+
+```text
+[1] DATA PIPELINE  (scripts/download_data.py  ->  scripts/prepare_data.py)
+    download_data.py:main()
+      └─ downloads ml-1m.zip -> extracts data/raw/ml-1m/{ratings.dat, movies.dat}
+    prepare_data.py:prepare_data()
+      ├─ load_movielens(raw_dir)                  -> validates ints/ratings, deduplicates (user, movie)
+      ├─ build_sequences(ratings_df, min=3)       -> sorts (user_id, timestamp, movie_id), keeps k >= 3
+      ├─ split_leave_one_out(raw_sequences)       -> train [:-2], val [-2], test [-1]; train-only IDs 1..3704 (PAD=0)
+      ├─ compute_dataset_stats(...)               -> sparsity, percentiles, coverage, train top-10
+      └─ writes data/processed/{splits.json, item_mapping.json, user_mapping.json, movies.csv, dataset_stats.json}
+
+[2] TRAINING PIPELINE  (scripts/train.py --model {popularity | gru4rec | sasrec})
+    ├─ If --model popularity:
+    │    PopularityRecommender().fit(train_seqs) -> evaluate_model(split="val") -> checkpoints/popularity.json
+    └─ If --model gru4rec | sasrec:
+         load YAML config -> set_seed(seed) -> build SequenceDataset(pad_fn=pad_sequence, sample_neg_fn=sample_negatives)
+         -> build DataLoader + model (GRU4Rec or SASRec) + Adam + CUDA GradScaler
+         -> for epoch in 1..max_epochs:
+              1. dataset.set_epoch(epoch - 1)                                # deterministic fresh negatives
+              2. train_epoch(..., loss_fn=compute_bce_loss, use_amp=True)    # forward -> masked BCE -> backward -> step
+              3. evaluate_model(..., split_name="val")                       # full-catalog val HR@10 & NDCG@10
+              4. append row to experiments/<run_id>_history.csv
+              5. if (val_ndcg10, val_hr10) improved -> save_checkpoint(checkpoints/<run_id>.pt)
+              6. stop early if no improvement for `patience` epochs (default 10)
+         -> load_checkpoint(best) -> re-verify val metrics -> write experiments/<run_id>_summary.json
+
+[3] EXPERIMENT & ANALYSIS PIPELINE  (scripts/run_experiments.py --stage {sweep | final | analyze | plots | all})
+    ├─ sweep   : runs OFAT validation sweeps via scripts/train.py -> experiments/hyperparameter_sweep.{csv,json}
+    ├─ final   : reads tuned configs/{sasrec,gru4rec}.yaml and trains Popularity + 3 seeds (42, 123, 2026)
+    │            -> copies best val seed to checkpoints/{sasrec,gru4rec}_best.pt
+    │            -> evaluates held-out test split on CPU -> experiments/model_comparison.{csv,json}
+    ├─ analyze : loads canonical checkpoints -> analyze_errors(..., pad_fn=pad_sequence, rank_fn=compute_ranking_metrics)
+    │            -> experiments/error_analysis.json
+    └─ plots   : plot_results() -> experiments/figures/{model_comparison,training_curves,hyperparameter_sweep,error_analysis}.png
+
+[4] STANDALONE EVALUATION  (scripts/evaluate.py --model all --split test --device cpu)
+    loads splits.json & item_mapping.json -> loads popularity.json + load_checkpoint(*_best.pt)
+      -> evaluate_model() -> compute_ranking_metrics() -> prints markdown table & writes output JSON
+
+[5] LIVE STREAMLIT APP & CPU INFERENCE  (py -3.12 -m streamlit run app/main.py)
+    Startup (cached once via @st.cache_resource):
+      app/main.py:_artifacts() -> load_inference_artifacts("data/processed", "checkpoints", device="cpu")
+        └─ loads movies.csv, item_mapping.json, splits.json, popularity.json, gru4rec_best.pt, sasrec_best.pt (.eval())
+    Per browser session & user action:
+      2_recommendations.html + screen.js -> bridge.js -> app/main.py:_handle_event(state, event, artifacts)
+        ├─ edits history / selects preset / loads train-only MovieLens user / switches model (marks results dirty)
+        └─ on action == "generate":
+             recommend_movies(history, model_name, artifacts, top_k=10, exclude_seen=True)
+               ├─ separates valid mapped IDs (1..3704) from invalid/0 -> ignored_ids
+               ├─ empty valid history & neural model -> falls back to Popularity (fallback_used=True)
+               ├─ left-truncates input window to max_seq_len (200) via pad_sequence() -> model.predict_all() on CPU
+               ├─ masks PAD_ID=0 and ALL valid items from the full watch history -> -inf
+               └─ deterministic rank via np.lexsort -> enriches Top-10 with title, genres, score, latency_ms
+        └─ st.rerun() sends updated state & Top-10 rankings back through bridge.js -> screen.js renders cards
+```
 
 ### Visual System Pipeline
 
@@ -246,7 +317,7 @@ Orchestrated by [`scripts/run_experiments.py`](scripts/run_experiments.py) and [
     $$r = 1 + \sum_{j} \mathbb{I}[s_j > s_{i^*}] + \sum_{j < i^*} \mathbb{I}[s_j = s_{i^*}]$$
     $$\text{HR@10} = \mathbb{I}[r \le 10], \qquad \text{NDCG@10} = \frac{\mathbb{I}[r \le 10]}{\log_2(r + 1)}$$
 - **4-Stage Resumable Experimental Protocol** (`scripts/run_experiments.py --stage sweep | final | analyze | plots | all`):
-  1. `sweep`: Runs symmetric 7-point OFAT validation sweeps (`L ∈ {50, 100, 200}`, `D=H ∈ {32, 64, 128}`, `dropout ∈ {0.1, 0.2, 0.3}`, plus a combined candidate check if `>1` factor improves) strictly on **`val`** (`seed=42`).
+  1. `sweep` runs symmetric 7-point OFAT sweeps on **`val`** with `seed=42`. It explicitly starts from `L=100`, `D=H=64`, and `dropout=0.2`, then varies one factor at a time. When at least two factors improve validation NDCG@10, it evaluates a combined candidate. The YAML files supply the tuned settings used for final training.
   2. `final`: Trains locked winning configs (`configs/sasrec.yaml`, `configs/gru4rec.yaml`) across seeds **`42, 123, 2026`** sequentially on the RTX 4060, copies the best validation seed per model to canonical `checkpoints/{sasrec,gru4rec}_best.pt`, and evaluates the held-out `test` split on CPU to compute `mean ± std (ddof=1)` and CPU latency.
   3. `analyze` ([`analyze_errors.py`](src/evaluation/analyze_errors.py)): Computes stratified held-out test breakdowns (history length, target popularity tiers, genre shift, win/loss partition, and 10 real anonymized case studies).
   4. `plots` ([`plot_results.py`](src/evaluation/plot_results.py)): Generates 4 publication-grade 300-DPI Matplotlib figures under `experiments/figures/`.
@@ -608,13 +679,14 @@ Run the complete suite from the repository root:
 py -3.12 -m pytest tests -q -p no:cacheprovider
 ```
 
-The latest December 8, 2026 audit collected **106 tests: 105 passed and 1 failed** in 51.33 seconds. The failing `tests/test_environment.py::test_phase1_files_exist` still requires `AGENTS.md`, `docs/FILE_OWNERSHIP.md`, and `docs/PROGRESS.md`, which are absent from this checkout. This is a stale documentation-presence assertion, not a model-ranking failure.
+The December 9, 2026 verification run collected **107 tests, all passing**.
 
 The suite covers:
 
 - Data validation, chronological splits, training-only vocabulary, and negative sampling.
 - SASRec causal masking and finite gradients; GRU4Rec padding invariance; Popularity counts and tie-breaking.
 - BCE masking, checkpoint serialization, ranking metrics, and CPU/CUDA parity where available.
+- One-factor-at-a-time sweep settings and reuse of matching runs.
 - Inference fallbacks, invalid IDs, full-history exclusion, and model ranking agreement.
 - Python UI action validation, session isolation, event deduplication, and component registration.
 
