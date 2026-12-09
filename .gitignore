@@ -53,5 +53,11 @@ temp/
 # Redundant per-seed neural checkpoints (canonical *_best.pt and popularity.json kept for demo)
 checkpoints/*_final_seed*.pt
 
-# Documentation folder (kept local only — excludes plans, reports, slides, and study guides)
-docs/
+# Documentation folder (track only final report & presentation; keep plans, study guides & Word lock files local)
+docs/*
+!docs/report/
+docs/report/*
+!docs/report/CineNext_AI_Team39_Report.docx
+!docs/presentation/
+docs/presentation/*
+!docs/presentation/CineNext_AI_Team39_Presentation.pptx
