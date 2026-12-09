@@ -1,0 +1,18 @@
+{
+  "run_id": "popularity",
+  "model_name": "popularity",
+  "num_items": 3704,
+  "pad_id": 0,
+  "train_duration_sec": 0.18174169992562383,
+  "checkpoint_path": "checkpoints/popularity.json",
+  "val_metrics": {
+    "split": "val",
+    "hr10": 0.041721854304635764,
+    "ndcg10": 0.02060488096254056,
+    "eligible_users": 6040,
+    "excluded_unseen_users": 0,
+    "total_users": 6040,
+    "coverage_pct": 100.0,
+    "inference_ms_per_user": 0.026642036429970272
+  }
+}

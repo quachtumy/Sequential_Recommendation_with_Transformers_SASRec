@@ -1,0 +1,686 @@
+{
+  "overall": {
+    "eligible_users": 6038,
+    "excluded_unseen_users": 2,
+    "total_users": 6040,
+    "coverage_pct": 99.96688741721854,
+    "popularity": {
+      "hr10": 0.03527658164955283,
+      "ndcg10": 0.017329956955398653
+    },
+    "gru4rec": {
+      "hr10": 0.21811858231202386,
+      "ndcg10": 0.1147118329801312
+    },
+    "sasrec": {
+      "hr10": 0.25173898641934417,
+      "ndcg10": 0.13702237710079226
+    }
+  },
+  "popularity_tier_stats": {
+    "head_items": 370,
+    "mid_items": 1112,
+    "tail_items": 2222,
+    "head_min_train_count": 725,
+    "mid_min_train_count": 185
+  },
+  "by_history_length": {
+    "short": {
+      "label": "Short (<50)",
+      "user_count": 1834,
+      "popularity": {
+        "hr10": 0.03980370774263904,
+        "ndcg10": 0.020533849714550776
+      },
+      "gru4rec": {
+        "hr10": 0.25463467829880043,
+        "ndcg10": 0.13372261054459228
+      },
+      "sasrec": {
+        "hr10": 0.3037077426390403,
+        "ndcg10": 0.16121391803932567
+      }
+    },
+    "medium": {
+      "label": "Medium (50-149)",
+      "user_count": 2132,
+      "popularity": {
+        "hr10": 0.03189493433395872,
+        "ndcg10": 0.015072435293715866
+      },
+      "gru4rec": {
+        "hr10": 0.21669793621013134,
+        "ndcg10": 0.11655807511899735
+      },
+      "sasrec": {
+        "hr10": 0.25422138836772984,
+        "ndcg10": 0.14419046572322683
+      }
+    },
+    "long": {
+      "label": "Long (>=150)",
+      "user_count": 2072,
+      "popularity": {
+        "hr10": 0.03474903474903475,
+        "ndcg10": 0.016816972815641276
+      },
+      "gru4rec": {
+        "hr10": 0.18725868725868725,
+        "ndcg10": 0.09598502106252299
+      },
+      "sasrec": {
+        "hr10": 0.2031853281853282,
+        "ndcg10": 0.10823393548674745
+      }
+    }
+  },
+  "by_target_popularity": {
+    "head": {
+      "label": "Head (Top 10%)",
+      "user_count": 2439,
+      "popularity": {
+        "hr10": 0.08733087330873308,
+        "ndcg10": 0.042902123860884406
+      },
+      "gru4rec": {
+        "hr10": 0.3669536695366954,
+        "ndcg10": 0.20269966313701512
+      },
+      "sasrec": {
+        "hr10": 0.35793357933579334,
+        "ndcg10": 0.20306151713209641
+      }
+    },
+    "mid": {
+      "label": "Mid (Next 30%)",
+      "user_count": 2533,
+      "popularity": {
+        "hr10": 0.0,
+        "ndcg10": 0.0
+      },
+      "gru4rec": {
+        "hr10": 0.14686142913541256,
+        "ndcg10": 0.0687067576653522
+      },
+      "sasrec": {
+        "hr10": 0.2064745361231741,
+        "ndcg10": 0.10583366070855474
+      }
+    },
+    "tail": {
+      "label": "Tail (Bottom 60%)",
+      "user_count": 1066,
+      "popularity": {
+        "hr10": 0.0,
+        "ndcg10": 0.0
+      },
+      "gru4rec": {
+        "hr10": 0.04690431519699812,
+        "ndcg10": 0.022712337689038634
+      },
+      "sasrec": {
+        "hr10": 0.11632270168855535,
+        "ndcg10": 0.060035093878641
+      }
+    }
+  },
+  "by_genre_shift": {
+    "consistent_genre": {
+      "label": "Consistent Genre",
+      "user_count": 5425,
+      "popularity": {
+        "hr10": 0.035391705069124424,
+        "ndcg10": 0.01724366912513084
+      },
+      "gru4rec": {
+        "hr10": 0.2313364055299539,
+        "ndcg10": 0.1219136084180394
+      },
+      "sasrec": {
+        "hr10": 0.2645161290322581,
+        "ndcg10": 0.1444110709142781
+      }
+    },
+    "genre_shift": {
+      "label": "Genre Shift",
+      "user_count": 613,
+      "popularity": {
+        "hr10": 0.03425774877650897,
+        "ndcg10": 0.018093597215109735
+      },
+      "gru4rec": {
+        "hr10": 0.10114192495921696,
+        "ndcg10": 0.05097670777515252
+      },
+      "sasrec": {
+        "hr10": 0.13866231647634583,
+        "ndcg10": 0.07163303951814835
+      }
+    }
+  },
+  "sasrec_vs_gru4rec_outcomes": {
+    "total_eligible": 6038,
+    "both_hit": {
+      "count": 893,
+      "pct": 14.78966545213647
+    },
+    "sasrec_only_hit": {
+      "count": 627,
+      "pct": 10.384233189797946
+    },
+    "gru4rec_only_hit": {
+      "count": 424,
+      "pct": 7.022192779065916
+    },
+    "both_miss": {
+      "count": 4094,
+      "pct": 67.80390857899967
+    }
+  },
+  "case_studies": {
+    "sasrec_wins_gru4rec_fails": [
+      {
+        "user_id": "4286",
+        "history_len": 199,
+        "recent_5_movies": [
+          {
+            "item_id": 3564,
+            "title": "Two Women (La Ciociara) (1961)",
+            "genres": "Drama|War"
+          },
+          {
+            "item_id": 3397,
+            "title": "Man with the Golden Gun, The (1974)",
+            "genres": "Action"
+          },
+          {
+            "item_id": 3412,
+            "title": "Blow-Out (La Grande Bouffe) (1973)",
+            "genres": "Drama"
+          },
+          {
+            "item_id": 773,
+            "title": "Collectionneuse, La (1967)",
+            "genres": "Drama"
+          },
+          {
+            "item_id": 960,
+            "title": "Three Caballeros, The (1945)",
+            "genres": "Animation|Children's|Musical"
+          }
+        ],
+        "target_movie": {
+          "item_id": 1822,
+          "title": "Lethal Weapon 2 (1989)",
+          "genres": "Action|Comedy|Crime|Drama",
+          "train_count": 1005
+        },
+        "sasrec_rank": 9,
+        "gru4rec_rank": 1329,
+        "popularity_rank": 161,
+        "sasrec_top3": [
+          "Goofy Movie, A (1995)",
+          "G. I. Blues (1960)",
+          "Fighting Seabees, The (1944)"
+        ],
+        "gru4rec_top3": [
+          "Everything You Always Wanted to Know About Sex (1972)",
+          "Love and Death (1975)",
+          "Duel in the Sun (1946)"
+        ]
+      },
+      {
+        "user_id": "4126",
+        "history_len": 357,
+        "recent_5_movies": [
+          {
+            "item_id": 2825,
+            "title": "Trading Places (1983)",
+            "genres": "Comedy"
+          },
+          {
+            "item_id": 2102,
+            "title": "Antz (1998)",
+            "genres": "Animation|Children's"
+          },
+          {
+            "item_id": 3073,
+            "title": "Pitch Black (2000)",
+            "genres": "Action|Sci-Fi"
+          },
+          {
+            "item_id": 1187,
+            "title": "Young Frankenstein (1974)",
+            "genres": "Comedy|Horror"
+          },
+          {
+            "item_id": 1280,
+            "title": "Young Guns (1988)",
+            "genres": "Action|Comedy|Western"
+          }
+        ],
+        "target_movie": {
+          "item_id": 1281,
+          "title": "Young Guns II (1990)",
+          "genres": "Action|Comedy|Western",
+          "train_count": 360
+        },
+        "sasrec_rank": 7,
+        "gru4rec_rank": 508,
+        "popularity_rank": 615,
+        "sasrec_top3": [
+          "Three Amigos! (1986)",
+          "Maverick (1994)",
+          "Pale Rider (1985)"
+        ],
+        "gru4rec_top3": [
+          "Who Framed Roger Rabbit? (1988)",
+          "Crocodile Dundee (1986)",
+          "Grease (1978)"
+        ]
+      },
+      {
+        "user_id": "4716",
+        "history_len": 67,
+        "recent_5_movies": [
+          {
+            "item_id": 2735,
+            "title": "Indochine (1992)",
+            "genres": "Drama|Romance"
+          },
+          {
+            "item_id": 1546,
+            "title": "Truman Show, The (1998)",
+            "genres": "Drama"
+          },
+          {
+            "item_id": 2534,
+            "title": "Color Purple, The (1985)",
+            "genres": "Drama"
+          },
+          {
+            "item_id": 1102,
+            "title": "Tie Me Up! Tie Me Down! (1990)",
+            "genres": "Drama"
+          },
+          {
+            "item_id": 1140,
+            "title": "Annie Hall (1977)",
+            "genres": "Comedy|Romance"
+          }
+        ],
+        "target_movie": {
+          "item_id": 3574,
+          "title": "Tampopo (1986)",
+          "genres": "Comedy",
+          "train_count": 237
+        },
+        "sasrec_rank": 7,
+        "gru4rec_rank": 436,
+        "popularity_rank": 1201,
+        "sasrec_top3": [
+          "Garden of Finzi-Contini, The (Giardino dei Finzi-Contini, Il) (1970)",
+          "Manhattan (1979)",
+          "Godfather, The (1972)"
+        ],
+        "gru4rec_top3": [
+          "Manhattan (1979)",
+          "Dead Poets Society (1989)",
+          "Ordinary People (1980)"
+        ]
+      },
+      {
+        "user_id": "5612",
+        "history_len": 35,
+        "recent_5_movies": [
+          {
+            "item_id": 3129,
+            "title": "Breaking Away (1979)",
+            "genres": "Drama"
+          },
+          {
+            "item_id": 3132,
+            "title": "Dog Day Afternoon (1975)",
+            "genres": "Comedy|Crime|Drama"
+          },
+          {
+            "item_id": 3133,
+            "title": "American Graffiti (1973)",
+            "genres": "Comedy|Drama"
+          },
+          {
+            "item_id": 1775,
+            "title": "Rocky (1976)",
+            "genres": "Action|Drama"
+          },
+          {
+            "item_id": 2216,
+            "title": "Rocky II (1979)",
+            "genres": "Action|Drama"
+          }
+        ],
+        "target_movie": {
+          "item_id": 2670,
+          "title": "Tommy (1975)",
+          "genres": "Drama|Musical",
+          "train_count": 203
+        },
+        "sasrec_rank": 1,
+        "gru4rec_rank": 347,
+        "popularity_rank": 1367,
+        "sasrec_top3": [
+          "Tommy (1975)",
+          "King Kong (1976)",
+          "Airport (1970)"
+        ],
+        "gru4rec_top3": [
+          "Star Wars: Episode IV - A New Hope (1977)",
+          "Star Wars: Episode V - The Empire Strikes Back (1980)",
+          "Apocalypse Now (1979)"
+        ]
+      },
+      {
+        "user_id": "4168",
+        "history_len": 99,
+        "recent_5_movies": [
+          {
+            "item_id": 456,
+            "title": "House of the Spirits, The (1993)",
+            "genres": "Drama|Romance"
+          },
+          {
+            "item_id": 1567,
+            "title": "Midnight in the Garden of Good and Evil (1997)",
+            "genres": "Comedy|Crime|Drama|Mystery"
+          },
+          {
+            "item_id": 1579,
+            "title": "Postman, The (1997)",
+            "genres": "Drama"
+          },
+          {
+            "item_id": 54,
+            "title": "Georgia (1995)",
+            "genres": "Drama"
+          },
+          {
+            "item_id": 322,
+            "title": "Tom & Viv (1994)",
+            "genres": "Drama"
+          }
+        ],
+        "target_movie": {
+          "item_id": 360,
+          "title": "Mrs. Parker and the Vicious Circle (1994)",
+          "genres": "Drama",
+          "train_count": 56
+        },
+        "sasrec_rank": 5,
+        "gru4rec_rank": 304,
+        "popularity_rank": 2323,
+        "sasrec_top3": [
+          "Twin Peaks: Fire Walk with Me (1992)",
+          "Princess Caraboo (1994)",
+          "Prince of Tides, The (1991)"
+        ],
+        "gru4rec_top3": [
+          "Indecent Proposal (1993)",
+          "Bodyguard, The (1992)",
+          "Princess Caraboo (1994)"
+        ]
+      }
+    ],
+    "gru4rec_wins_sasrec_fails": [
+      {
+        "user_id": "4369",
+        "history_len": 43,
+        "recent_5_movies": [
+          {
+            "item_id": 2652,
+            "title": "Stop Making Sense (1984)",
+            "genres": "Documentary"
+          },
+          {
+            "item_id": 1125,
+            "title": "Alien (1979)",
+            "genres": "Action|Horror|Sci-Fi|Thriller"
+          },
+          {
+            "item_id": 1149,
+            "title": "Terminator, The (1984)",
+            "genres": "Action|Sci-Fi|Thriller"
+          },
+          {
+            "item_id": 1993,
+            "title": "Navigator: A Mediaeval Odyssey, The (1988)",
+            "genres": "Adventure|Fantasy|Sci-Fi"
+          },
+          {
+            "item_id": 2462,
+            "title": "Invasion of the Body Snatchers (1956)",
+            "genres": "Horror|Sci-Fi"
+          }
+        ],
+        "target_movie": {
+          "item_id": 2757,
+          "title": "Time Bandits (1981)",
+          "genres": "Adventure|Fantasy|Sci-Fi",
+          "train_count": 995
+        },
+        "sasrec_rank": 318,
+        "gru4rec_rank": 7,
+        "popularity_rank": 190,
+        "sasrec_top3": [
+          "2001: A Space Odyssey (1968)",
+          "Midnight Cowboy (1969)",
+          "Five Easy Pieces (1970)"
+        ],
+        "gru4rec_top3": [
+          "Close Encounters of the Third Kind (1977)",
+          "E.T. the Extra-Terrestrial (1982)",
+          "Day the Earth Stood Still, The (1951)"
+        ]
+      },
+      {
+        "user_id": "1683",
+        "history_len": 174,
+        "recent_5_movies": [
+          {
+            "item_id": 1252,
+            "title": "Nosferatu a Venezia (1986)",
+            "genres": "Horror"
+          },
+          {
+            "item_id": 1798,
+            "title": "Friday the 13th: The Final Chapter (1984)",
+            "genres": "Horror"
+          },
+          {
+            "item_id": 1800,
+            "title": "Friday the 13th Part VI: Jason Lives (1986)",
+            "genres": "Horror"
+          },
+          {
+            "item_id": 3594,
+            "title": "Pumpkinhead (1988)",
+            "genres": "Horror"
+          },
+          {
+            "item_id": 574,
+            "title": "Ghost (1990)",
+            "genres": "Comedy|Romance|Thriller"
+          }
+        ],
+        "target_movie": {
+          "item_id": 2511,
+          "title": "Ghostbusters (1984)",
+          "genres": "Comedy|Horror",
+          "train_count": 2161
+        },
+        "sasrec_rank": 268,
+        "gru4rec_rank": 3,
+        "popularity_rank": 21,
+        "sasrec_top3": [
+          "Grease 2 (1982)",
+          "Psycho II (1983)",
+          "Poltergeist III (1988)"
+        ],
+        "gru4rec_top3": [
+          "Ghostbusters II (1989)",
+          "Star Wars: Episode IV - A New Hope (1977)",
+          "Ghostbusters (1984)"
+        ]
+      },
+      {
+        "user_id": "3979",
+        "history_len": 96,
+        "recent_5_movies": [
+          {
+            "item_id": 3367,
+            "title": "Pee-wee's Big Adventure (1985)",
+            "genres": "Comedy"
+          },
+          {
+            "item_id": 1313,
+            "title": "Mother (1996)",
+            "genres": "Comedy"
+          },
+          {
+            "item_id": 3565,
+            "title": "What About Bob? (1991)",
+            "genres": "Comedy"
+          },
+          {
+            "item_id": 1450,
+            "title": "Men in Black (1997)",
+            "genres": "Action|Adventure|Comedy|Sci-Fi"
+          },
+          {
+            "item_id": 1860,
+            "title": "Computer Wore Tennis Shoes, The (1970)",
+            "genres": "Children's|Comedy"
+          }
+        ],
+        "target_movie": {
+          "item_id": 2110,
+          "title": "My Cousin Vinny (1992)",
+          "genres": "Comedy",
+          "train_count": 1073
+        },
+        "sasrec_rank": 253,
+        "gru4rec_rank": 9,
+        "popularity_rank": 160,
+        "sasrec_top3": [
+          "That Darn Cat! (1965)",
+          "Son of Flubber (1963)",
+          "That Darn Cat! (1997)"
+        ],
+        "gru4rec_top3": [
+          "Grease (1978)",
+          "Forrest Gump (1994)",
+          "Mrs. Doubtfire (1993)"
+        ]
+      },
+      {
+        "user_id": "4604",
+        "history_len": 75,
+        "recent_5_movies": [
+          {
+            "item_id": 2438,
+            "title": "Superman (1978)",
+            "genres": "Action|Adventure|Sci-Fi"
+          },
+          {
+            "item_id": 3700,
+            "title": "Meet the Parents (2000)",
+            "genres": "Comedy"
+          },
+          {
+            "item_id": 2439,
+            "title": "Superman II (1980)",
+            "genres": "Action|Adventure|Sci-Fi"
+          },
+          {
+            "item_id": 2216,
+            "title": "Rocky II (1979)",
+            "genres": "Action|Drama"
+          },
+          {
+            "item_id": 2218,
+            "title": "Rocky IV (1985)",
+            "genres": "Action|Drama"
+          }
+        ],
+        "target_movie": {
+          "item_id": 2440,
+          "title": "Superman III (1983)",
+          "genres": "Action|Adventure|Sci-Fi",
+          "train_count": 504
+        },
+        "sasrec_rank": 193,
+        "gru4rec_rank": 1,
+        "popularity_rank": 542,
+        "sasrec_top3": [
+          "Patriot, The (2000)",
+          "Silence of the Lambs, The (1991)",
+          "Gone in 60 Seconds (2000)"
+        ],
+        "gru4rec_top3": [
+          "Superman III (1983)",
+          "Karate Kid, Part II, The (1986)",
+          "Rocky III (1982)"
+        ]
+      },
+      {
+        "user_id": "461",
+        "history_len": 511,
+        "recent_5_movies": [
+          {
+            "item_id": 1018,
+            "title": "Reservoir Dogs (1992)",
+            "genres": "Crime|Thriller"
+          },
+          {
+            "item_id": 3132,
+            "title": "Dog Day Afternoon (1975)",
+            "genres": "Comedy|Crime|Drama"
+          },
+          {
+            "item_id": 3492,
+            "title": "Serpico (1973)",
+            "genres": "Crime|Drama"
+          },
+          {
+            "item_id": 2316,
+            "title": "Long Goodbye, The (1973)",
+            "genres": "Crime"
+          },
+          {
+            "item_id": 1357,
+            "title": "Donnie Brasco (1997)",
+            "genres": "Crime|Drama"
+          }
+        ],
+        "target_movie": {
+          "item_id": 2614,
+          "title": "Three Days of the Condor (1975)",
+          "genres": "Thriller",
+          "train_count": 315
+        },
+        "sasrec_rank": 197,
+        "gru4rec_rank": 10,
+        "popularity_rank": 664,
+        "sasrec_top3": [
+          "Jackie Brown (1997)",
+          "Carlito's Way (1993)",
+          "Sting, The (1973)"
+        ],
+        "gru4rec_top3": [
+          "Fugitive, The (1993)",
+          "Simple Plan, A (1998)",
+          "Jackie Brown (1997)"
+        ]
+      }
+    ]
+  }
+}
