@@ -13,8 +13,6 @@ import torch
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 PHASE_1_FILES = (
-    "docs/PROJECT_PLAN.md",
-    "docs/ARCHITECTURE.md",
     ".gitignore",
     "requirements.txt",
     "README.md",
