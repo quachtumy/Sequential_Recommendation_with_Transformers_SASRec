@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineNext AI — Movie Recommendations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#6366F1",
+            "background-light": "#f6f6f8",
+            "background-dark": "#101122",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --canvas-bg: #0B0F1A;
+      --surface-container: #131B2E;
+      --surface-container-high: #182238;
+      --outline: #263352;
+      --on-surface: #F1F5F9;
+      --on-surface-variant: #94A3B8;
+      --accent-violet: #8B5CF6;
+      --accent-emerald: #10B981;
+    }
+
+    body {
+      background-color: var(--canvas-bg);
+      color: var(--on-surface);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .font-label {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .bg-canvas {
+      background-color: var(--canvas-bg);
+    }
+
+    .bg-surface-container {
+      background-color: var(--surface-container);
+    }
+
+    .bg-surface-container-high {
+      background-color: var(--surface-container-high);
+    }
+
+    .hover\:bg-surface-container-high:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .border-outline {
+      border-color: var(--outline);
+    }
+
+    .text-on-surface {
+      color: var(--on-surface);
+    }
+
+    .hover\:text-on-surface:hover {
+      color: var(--on-surface);
+    }
+
+    .text-on-surface-variant {
+      color: var(--on-surface-variant);
+    }
+
+    .text-violet-accent {
+      color: var(--accent-violet);
+    }
+
+    .bg-violet-accent {
+      background-color: var(--accent-violet);
+    }
+
+    .text-emerald-accent {
+      color: var(--accent-emerald);
+    }
+
+    .bg-emerald-accent {
+      background-color: var(--accent-emerald);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--canvas-bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--outline);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--on-surface-variant);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface antialiased selection:bg-primary/30 selection:text-on-surface">
+<div class="flex min-h-screen w-full">
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="bg-surface-container dark:bg-surface-container border-r border-outline dark:border-outline flex flex-col justify-between h-screen w-64 p-4 shrink-0 sticky top-0">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-9 h-9 rounded-lg bg-primary/15 border border-primary/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="movie">movie</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline text-xl font-bold tracking-tight text-on-surface dark:text-on-surface leading-tight">CineNext AI</div>
+<div class="text-xs font-body text-on-surface-variant dark:text-on-surface-variant mt-0.5">Team 39 • Academic</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a aria-current="page" class="flex items-center gap-3 py-2.5 rounded-r-lg text-sm font-body bg-surface-container-high text-primary dark:text-primary font-semibold border-l-2 border-primary dark:border-primary pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="movie">movie</span>
+<span>Movie Recommendations</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-4 border-t border-outline">
+<div class="px-3 py-2 rounded-lg bg-surface-container-high/60 border border-outline/70 flex items-center justify-between">
+<span class="text-xs font-label text-on-surface-variant tabular-nums">MovieLens 1M • v1.0</span>
+<span class="w-2 h-2 rounded-full bg-emerald-accent" title="Inference Ready"></span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 p-6 lg:p-8 max-w-[1440px] mx-auto">
+<!-- Page Header -->
+<header class="mb-6 pb-5 border-b border-outline flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+<div>
+<h1 class="font-headline text-2xl sm:text-3xl font-bold tracking-tight text-on-surface">Movie Recommendations</h1>
+<p class="font-body text-sm text-on-surface-variant mt-1">Interactive sequential next-movie prediction on MovieLens 1M</p>
+</div>
+<div class="flex items-center gap-2 text-xs font-label text-on-surface-variant bg-surface-container border border-outline px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="memory" style="font-size: 16px;">memory</span>
+<span>PyTorch CPU • Max Seq Len: 50</span>
+</div>
+</header>
+<!-- Two-Column Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column (~42% width -> 5 of 12 cols): Chronological Watch History Builder -->
+<section class="lg:col-span-5 bg-surface-container border border-outline rounded-xl p-5 flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<h2 class="font-headline text-base font-semibold text-on-surface">Chronological Watch History Builder</h2>
+<span class="text-xs font-label text-on-surface-variant tabular-nums" id="history-count-badge">5 items</span>
+</div>
+<!-- Mode Toggle Segmented Control -->
+<div aria-label="History Input Mode" class="grid grid-cols-2 p-1 bg-canvas border border-outline rounded-lg" role="tablist">
+<button class="mode-btn py-1.5 px-3 rounded-md text-xs font-medium bg-surface-container-high text-on-surface border border-outline/80 transition-colors" id="mode-custom" type="button">
+              Custom History
+            </button>
+<button class="mode-btn py-1.5 px-3 rounded-md text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors" id="mode-user" type="button">
+              Existing MovieLens User
+            </button>
+</div>
+<!-- Quick Demo Preset Chips -->
+<div>
+<div class="text-xs font-medium text-on-surface-variant mb-2">Quick Demo Presets</div>
+<div class="flex flex-wrap gap-2">
+<button class="preset-chip px-3 py-1.5 rounded-full text-xs font-medium bg-primary/15 text-primary border border-primary/50 transition-colors" data-preset="scifi" type="button">
+                Sci-Fi Classics
+              </button>
+<button class="preset-chip px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant border border-outline hover:text-on-surface transition-colors" data-preset="drama" type="button">
+                Drama &amp; Romance
+              </button>
+<button class="preset-chip px-3 py-1.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant border border-outline hover:text-on-surface transition-colors" data-preset="empty" type="button">
+                Cold-Start Empty
+              </button>
+</div>
+</div>
+<!-- Searchable Movie Selector Dropdown + Add Button -->
+<div>
+<label class="block text-xs font-medium text-on-surface-variant mb-2" for="movie-selector">Add Movie to Sequence</label>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="search" style="font-size: 18px;">search</span>
+<select class="w-full pl-9 pr-8 py-2 bg-canvas border border-outline rounded-lg text-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" id="movie-selector">
+<option disabled="" selected="" value="">Search MovieLens 1M catalog...</option>
+<option value="Blade Runner (1982)">Blade Runner (1982)</option>
+<option value="Alien (1979)">Alien (1979)</option>
+<option value="2001: A Space Odyssey (1968)">2001: A Space Odyssey (1968)</option>
+<option value="Inception (2010)">Inception (2010)</option>
+<option value="Shawshank Redemption, The (1994)">Shawshank Redemption, The (1994)</option>
+<option value="Forrest Gump (1994)">Forrest Gump (1994)</option>
+<option value="Titanic (1997)">Titanic (1997)</option>
+<option value="Pulp Fiction (1994)">Pulp Fiction (1994)</option>
+</select>
+</div>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-high border border-outline text-sm font-medium text-on-surface hover:border-primary hover:text-primary transition-colors shrink-0" id="add-movie-btn" type="button">
+                + Add
+              </button>
+</div>
+</div>
+<!-- Ordered Chronological Watch History List -->
+<div>
+<div class="flex items-center justify-between mb-2.5">
+<span class="text-xs font-medium text-on-surface-variant">Watch Sequence</span>
+<span class="text-xs font-label text-on-surface-variant">Oldest → Most Recent</span>
+</div>
+<div class="space-y-2" id="watch-history-list">
+<!-- Populated by JS with initial 5 Sci-Fi Classics -->
+</div>
+</div>
+</section>
+<!-- Right Column (~58% width -> 7 of 12 cols): Recommendations & Inference Panel -->
+<section class="lg:col-span-7 bg-surface-container border border-outline rounded-xl p-5 flex flex-col gap-5">
+<!-- Model Selector Tabs -->
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline pb-3">
+<div aria-label="Recommendation Model" class="flex flex-wrap gap-1.5" role="tablist">
+<button class="model-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-primary/15 text-primary border border-primary/50 transition-colors" data-model="SASRec" type="button">
+                SASRec
+              </button>
+<button class="model-tab px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high border border-transparent transition-colors" data-model="GRU4Rec" type="button">
+                GRU4Rec
+              </button>
+<button class="model-tab px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high border border-transparent transition-colors" data-model="Popularity" type="button">
+                Popularity
+              </button>
+<button class="model-tab px-3 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high border border-transparent transition-colors" data-model="Comparison" type="button">
+                Side-by-Side Comparison
+              </button>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 bg-canvas/60 border border-outline rounded-lg p-3">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-medium transition-colors" id="generate-btn" type="button">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-size: 18px;">auto_awesome</span>
+<span>Generate Recommendations</span>
+</button>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-high border border-outline">
+<span class="w-2 h-2 rounded-full bg-emerald-accent"></span>
+<span class="text-xs font-label text-emerald-accent tabular-nums" id="latency-badge">CPU Latency: 0.79 ms</span>
+</div>
+</div>
+<!-- Ranked Top-10 Movie Recommendation Cards -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-headline text-base font-semibold text-on-surface">Top-10 Next-Movie Predictions</h2>
+<span class="text-xs font-label text-on-surface-variant" id="active-model-label">Model: SASRec (Self-Attention)</span>
+</div>
+<div class="space-y-2.5" id="recommendations-list">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- Subtle Info Callout -->
+<div class="flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-high/50 border border-outline text-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-violet-accent shrink-0 mt-0.5" data-icon="info" style="font-size: 18px;">info</span>
+<p class="leading-relaxed">
+<span class="text-on-surface font-medium">Cold-Start Fallback:</span> When the watch history is empty, sequential models (SASRec / GRU4Rec) automatically fall back to the global <span class="font-label text-on-surface">Popularity</span> baseline to ensure reliable recommendations.
+            </p>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+</body></html>

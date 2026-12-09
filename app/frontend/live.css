@@ -1,0 +1,61 @@
+/* Project: CineNext AI — Team 39
+   Responsible Student: Both students | Purpose: Live controls and responsive Stitch layout */
+body {visibility:hidden; margin:0; background:#0b0f1a; color:#f1f5f9; font-family:Inter,system-ui,sans-serif}
+body.cn-ready {visibility:visible}
+* {box-sizing:border-box}
+button, a, input, select {touch-action:manipulation}
+button {cursor:pointer}
+button:disabled {opacity:.4;cursor:default}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {outline:2px solid #a5b4fc;outline-offset:3px}
+.cn-busy button,.cn-busy a {pointer-events:none;opacity:.65}
+#live-status {font-size:12px;color:#a5b4fc; margin-bottom:16px;min-height:18px}
+aside {height:auto!important;min-height:760px;position:relative!important}
+main {width:100%;min-width:0}
+.cn-button {background:#182238;border:1px solid #263352;border-radius:8px;color:#f1f5f9;padding:9px 12px;font-size:13px}
+.cn-button:hover {border-color:#818cf8}
+#open-recommendations {margin-top:24px}
+#open-recommendations button,[aria-selected="true"],.cn-selected {background:#373b85!important;color:#fff!important;border-color:#818cf8!important}
+#catalog-search,#existing-user select {display:block;width:100%;background:#0b0f1a;color:#f1f5f9;border:1px solid #263352;border-radius:8px;padding:10px;margin:8px 0}
+#existing-user label {font-size:12px;color:#94a3b8}
+[hidden] {display:none!important}
+#watch-history-list {max-height:570px;overflow:auto;margin-top:12px}
+.cn-history-row {display:flex;align-items:center;gap:10px;padding:10px;background:#182238;border:1px solid #263352;border-radius:8px;margin-bottom:8px}
+.cn-index {color:#94a3b8;font-size:12px;min-width:18px}
+.cn-movie-title {flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.cn-history-actions {display:flex;gap:4px}
+.cn-history-actions button {padding:5px 9px;min-width:30px}
+.cn-empty {padding:24px;border:1px dashed #263352;border-radius:8px;color:#94a3b8;font-size:14px;line-height:1.7}
+.cn-result {min-width:0}.cn-result h3 {font-weight:600;margin:0 0 10px}
+.cn-result-note,figcaption {color:#94a3b8;font-size:12px;line-height:1.7;margin:10px 0}
+.cn-warning {border:1px solid #926728;background:#30271a;color:#fde68a;padding:12px;border-radius:8px;font-size:13px;line-height:1.6}
+.cn-rec-card {border:1px solid #263352;background:#182238;border-radius:8px;padding:14px;margin-bottom:10px}
+.cn-rec-heading {display:flex;gap:10px;align-items:baseline;font-size:14px}
+.cn-rec-heading strong {overflow-wrap:anywhere}
+.cn-rank {color:#c7d2fe;font-family:monospace;white-space:nowrap}
+.cn-genres {display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.cn-pill {background:#0b0f1a;border:1px solid #263352;border-radius:20px;padding:3px 7px;font-size:11px;color:#b6c2d5}
+.cn-score {color:#6ee7b7;font:12px monospace}
+.cn-comparison {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cn-overlap {grid-column:1/-1;font-size:12px;color:#94a3b8;line-height:1.7}
+body:has(.cn-comparison) main > .grid {grid-template-columns:minmax(260px,1fr) minmax(0,3fr)}
+body:has(.cn-comparison) main > .grid > section {grid-column:auto}
+.cn-tabs {display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.cn-table-wrap {max-width:100%;overflow:auto;border:1px solid #263352;border-radius:10px;margin:20px 0}
+table {width:100%;border-collapse:collapse;font-size:13px;background:#131b2e}
+th,td {padding:14px;text-align:left;border-bottom:1px solid #263352;white-space:nowrap}
+th {color:#a5b4fc;background:#182238}
+figure {margin:24px 0}figure img {width:100%;height:auto;border-radius:10px}
+#evaluation-panel h2 {font-size:20px;margin-top:28px}
+.cn-evaluation-panel {display:block!important;padding:20px}
+.cn-evaluation-panel[hidden] {display:none!important}
+[aria-label="Evaluation Views"] {display:flex;flex-wrap:wrap}
+@media(max-width:1100px) {.cn-comparison {grid-template-columns:1fr}body:has(.cn-comparison) main > .grid {grid-template-columns:1fr}}
+@media(max-width:767px) {
+  body > .flex {display:block!important}
+  aside {display:block!important;width:100%!important;min-height:0!important;padding:14px!important;border-right:0!important;border-bottom:1px solid #263352}
+  aside nav {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  aside nav a {font-size:12px!important;padding:9px!important}
+  aside > div:last-child:not(:first-child) {display:none}
+  main {padding:20px 14px!important}
+  .cn-history-row {gap:6px}.cn-history-actions button {padding:6px 8px}
+}
