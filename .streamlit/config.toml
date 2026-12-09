@@ -1,0 +1,12 @@
+# Project: CineNext AI — Team 39
+# File: .streamlit/config.toml
+# Responsible Student: Quách Tú Mỹ
+# Purpose: Native Streamlit dark cinematic theme configuration adapted from Stitch tokens
+
+[theme]
+base = "dark"
+backgroundColor = "#0B0F1A"
+secondaryBackgroundColor = "#131B2E"
+primaryColor = "#6366F1"
+textColor = "#F1F5F9"
+font = "sans serif"
